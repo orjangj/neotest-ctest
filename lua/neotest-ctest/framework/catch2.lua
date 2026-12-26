@@ -30,12 +30,19 @@ catch2.tests_query = [[
       (expression_statement
         (call_expression
           function: (identifier) @test.kind (#any-of? @test.kind "TEST_CASE" "TEST_CASE_METHOD" "SCENARIO")
-          arguments: (argument_list
-            . (identifier) ? @test.fixture
-            . (string_literal (string_content) @test.name )
-            . (string_literal (string_content) @test.tag ) ?
-            .
-          )
+          arguments: [
+            (argument_list
+              . (string_literal (string_content) @test.name )
+              . (string_literal (string_content) @test.tag ) ?
+              .
+            )
+            (argument_list
+              . (identifier) @test.fixture
+              . (string_literal (string_content) @test.name )
+              . (string_literal (string_content) @test.tag ) ?
+              .
+            )
+          ]
         )
       ) @test.statement
       . (compound_statement) @test.body)
@@ -45,12 +52,19 @@ catch2.tests_query = [[
     (expression_statement
       (call_expression
         function: (identifier) @test.kind (#any-of? @test.kind "TEST_CASE" "TEST_CASE_METHOD" "SCENARIO")
-        arguments: (argument_list
-          . (identifier) ? @test.fixture
-          . (string_literal (string_content) @test.name )
-          . (string_literal (string_content) @test.tag ) ?
-          .
-        )
+        arguments: [
+          (argument_list
+            . (string_literal (string_content) @test.name )
+            . (string_literal (string_content) @test.tag ) ?
+            .
+          )
+          (argument_list
+            . (identifier) @test.fixture
+            . (string_literal (string_content) @test.name )
+            . (string_literal (string_content) @test.tag ) ?
+            .
+          )
+        ]
       )
     ) @test.statement
     . (compound_statement) @test.body
