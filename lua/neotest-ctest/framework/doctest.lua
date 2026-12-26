@@ -30,11 +30,17 @@ doctest.tests_query = [[
       (expression_statement
         (call_expression
           function: (identifier) @test.kind (#any-of? @test.kind "TEST_CASE" "TEST_CASE_FIXTURE" "SCENARIO")
-          arguments: (argument_list
-            . (identifier) ? @test.fixture
-            . (string_literal (string_content) @test.name )
-            .
-          )
+          arguments: [
+            (argument_list
+              . (string_literal (string_content) @test.name )
+              .
+            )
+            (argument_list
+              . (identifier) @test.fixture
+              . (string_literal (string_content) @test.name )
+              .
+            )
+          ]
         )
       ) @test.statement
       . (compound_statement) @test.body)
@@ -44,11 +50,17 @@ doctest.tests_query = [[
     (expression_statement
       (call_expression
         function: (identifier) @test.kind (#any-of? @test.kind "TEST_CASE" "TEST_CASE_FIXTURE" "SCENARIO")
-        arguments: (argument_list
-          . (identifier) ? @test.fixture
-          . (string_literal (string_content) @test.name )
-          .
-        )
+        arguments: [
+          (argument_list
+            . (string_literal (string_content) @test.name )
+            .
+          )
+          (argument_list
+            . (identifier) @test.fixture
+            . (string_literal (string_content) @test.name )
+            .
+          )
+        ]
       )
     ) @test.statement
     . (compound_statement) @test.body
